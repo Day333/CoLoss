@@ -20,9 +20,9 @@ DATASET_FILES = {
     "ECL": "electricity/electricity.csv",
     "Weather": "weather/weather.csv",
     "Traffic": "traffic/traffic.csv",
-    "BeijingAir": "imputation/BeijingAir/data.csv",
-    "ItalyAir": "imputation/ItalyAir/data.csv",
-    "PhysioNet2012": "imputation/PhysioNet2012/data.npz",
+    "BeijingAir": "BeijingAir/data.csv",
+    "ItalyAir": "ItalyAir/data.csv",
+    "PhysioNet2012": "PhysioNet2012/data.npz",
 }
 DATASET_DEFAULTS = {"BeijingAir": (24, 24), "ItalyAir": (12, 12), "PhysioNet2012": (48, 48)}
 
@@ -85,7 +85,11 @@ def resolve_csv(config):
     if config.dataset not in DATASET_FILES:
         raise ValueError("A custom dataset requires --data-path")
     relative = Path(DATASET_FILES[config.dataset])
-    for path in (root / relative, root / relative.name):
+    candidates = [root / relative]
+    if config.dataset in DATASET_DEFAULTS:
+        candidates.append(root / "imputation" / relative)
+    candidates.append(root / relative.name)
+    for path in candidates:
         if path.is_file():
             return path.resolve()
     raise FileNotFoundError("Cannot find %s below %s; set --data-path explicitly" % (relative, root))

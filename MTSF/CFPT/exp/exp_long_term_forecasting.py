@@ -269,8 +269,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                 device = outputs.device
 
                 if not cv_fusion and self.args.add_loss == "coloss" and self.args.beta_add_loss != 0:
-                    # patch_len = self.args.loss_patchlen
-                    patch_len = self.args.pred_len // self.args.loss_patchlen
+                    patch_len = self.args.cv_patch_len
                     stride    = patch_len
 
                     if (T - patch_len) % stride != 0:
@@ -323,7 +322,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                 if cv_fusion and self.args.beta_add_loss != 0:
                     loss_add = cv_difference_loss(
                         outputs, batch_y,
-                        self.args.pred_len // self.args.loss_patchlen,
+                        self.args.cv_patch_len,
                         self.args.num_pairs,
                     )
 

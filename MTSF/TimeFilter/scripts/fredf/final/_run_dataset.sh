@@ -256,7 +256,7 @@ for pred_len in "${pred_lens[@]}"; do
     fi
     add_loss_name=coloss
     cv_flags=(--alpha_add_loss 1.0 --beta_add_loss "${cv_aux_weight}"
-              --loss_patchlen "$((pred_len / cv_patch_len))" --num_pairs "${CV_NUM_PAIRS:-4096}")
+              --cv_patch_len "${cv_patch_len}" --num_pairs "${CV_NUM_PAIRS:-4096}")
     model_id+="_coloss_w${cv_aux_weight}_p${cv_patch_len}_n${CV_NUM_PAIRS:-4096}"
   fi
   log_file="${LOG_DIR}/${model_id}.log"

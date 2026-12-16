@@ -23,7 +23,7 @@ def build_parser():
     fitting = commands.add_parser("train", help="Train, select on validation MSE, then test once")
     fitting.add_argument("--model", choices=list(MODEL_CONFIGS), default="iTransformer")
     fitting.add_argument("--dataset", choices=list(DATASET_FILES) + ["custom"], default="Weather")
-    fitting.add_argument("--data-root", default=str(REPO_ROOT / "dataset"))
+    fitting.add_argument("--data-root", default=str(REPO_ROOT / "dataset/Imputation"))
     fitting.add_argument("--data-path", help="Prepared CSV/NPZ relative to data-root, or an absolute path")
     fitting.add_argument("--columns", nargs="+", help="Optional numeric feature columns, in model order")
     fitting.add_argument("--seq-len", type=int, help="Defaults: BeijingAir 24, ItalyAir 12, P12 48, other datasets 96")

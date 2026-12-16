@@ -1,4 +1,5 @@
 import argparse
+from utils.coloss_config import add_coloss_patch_arguments, resolve_coloss_patch_arguments
 import time
 
 import torch
@@ -86,12 +87,13 @@ if __name__ == '__main__':
     ################################### add #####################################
     parser.add_argument('--add_loss', type=str, default='None', choices=['None', 'coloss'], help='Additional loss function')
     parser.add_argument('--num_pairs', type=str, default='max', help='num_pairs')
-    parser.add_argument('--loss_patchlen', type=int, default=16, help='loss_patchlen')
+    add_coloss_patch_arguments(parser)
     parser.add_argument('--alpha_add_loss', type=float, default=1.0, help='alpha')
     parser.add_argument('--beta_add_loss', type=float, default=0.1, help='beta')
     ################################### add #####################################
 
     args = parser.parse_args()
+    resolve_coloss_patch_arguments(args, parser)
     args.use_gpu = True if torch.cuda.is_available() and args.use_gpu else False
 
     if args.use_gpu and args.use_multi_gpu:
@@ -108,13 +110,13 @@ if __name__ == '__main__':
     if args.is_training:
         for ii in range(args.itr):
             # setting record of experiments
-            setting = 'long_term_forecast_{}_{}_{}_addloss{}_numpairs{}_patchlen{}_alpha{}_beta{}'.format(
+            setting = 'long_term_forecast_{}_{}_{}_addloss{}_numpairs{}_{}_alpha{}_beta{}'.format(
                 args.model_id,
                 args.model,
                 args.data,
                 args.add_loss,
                 args.num_pairs,
-                args.loss_patchlen,
+                args.cv_patch_tag,
                 args.alpha_add_loss,
                 args.beta_add_loss
                 )
@@ -128,13 +130,13 @@ if __name__ == '__main__':
             torch.cuda.empty_cache()
     else:
         ii = 0
-        setting = 'long_term_forecast_{}_{}_{}_addloss{}_numpairs{}_patchlen{}_alpha{}_beta{}'.format(
+        setting = 'long_term_forecast_{}_{}_{}_addloss{}_numpairs{}_{}_alpha{}_beta{}'.format(
                 args.model_id,
                 args.model,
                 args.data,
                 args.add_loss,
                 args.num_pairs,
-                args.loss_patchlen,
+                args.cv_patch_tag,
                 args.alpha_add_loss,
                 args.beta_add_loss
                 )

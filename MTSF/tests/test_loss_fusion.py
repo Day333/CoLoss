@@ -68,7 +68,7 @@ class ForecastLossFusionTests(unittest.TestCase):
         history = torch.randn(2, 32, 3)
         args = SimpleNamespace(loss=loss, add_loss="coloss" if enabled else "None",
                                alpha_add_loss=alpha, beta_add_loss=beta,
-                               pred_len=24, loss_patchlen=3, num_pairs="64",
+                               pred_len=24, cv_num_patches=3, cv_patch_len=8, num_pairs="64",
                                ps_lambda=1.0, ps_patch_threshold=8, ps_eps=1e-5,
                                tdalign_point_loss="mse")
         p = self.parts[model]

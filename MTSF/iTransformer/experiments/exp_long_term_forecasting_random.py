@@ -162,8 +162,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                 device = outputs.device
 
                 if self.args.add_loss == "coloss":    # CoLoss
-                    # patch_len = self.args.loss_patchlen
-                    patch_len = self.args.pred_len // self.args.loss_patchlen
+                    patch_len = self.args.cv_patch_len
                     stride    = patch_len
 
                     if (T - patch_len) % stride != 0:

@@ -32,18 +32,18 @@
 
 | 数据集 | 数据文件（相对于 data-root） | 预处理 |
 |---|---|---|
-| BeijingAir | imputation/BeijingAir/data.csv | 12站点×11连续变量合并为132列；排除风向，保留NA |
-| ItalyAir | imputation/ItalyAir/data.csv | 分号分隔、逗号小数点；13变量；-200转为NaN，不插值 |
-| PhysioNet2012 | imputation/PhysioNet2012/data.npz | 独立患者×48小时×35变量；含患者ID和仅供分层的标签 |
-| 原始文件 / 来源 | imputation/各数据集/raw/；同目录preprocessing.json | 保存原始压缩包、SHA256、变量和聚合规则；P12变量选择参考[TSI-Bench官方脚本](https://github.com/WenjieDu/Awesome_Imputation/blob/main/benchmark_code/data/dataset_generating_point01.py) |
+| BeijingAir | BeijingAir/data.csv | 12站点×11连续变量合并为132列；排除风向，保留NA |
+| ItalyAir | ItalyAir/data.csv | 分号分隔、逗号小数点；13变量；-200转为NaN，不插值 |
+| PhysioNet2012 | PhysioNet2012/data.npz | 独立患者×48小时×35变量；含患者ID和仅供分层的标签 |
+| 原始文件 / 来源 | 各数据集/raw/；同目录preprocessing.json | 保存原始压缩包、SHA256、变量和聚合规则；P12变量选择参考[TSI-Bench官方脚本](https://github.com/WenjieDu/Awesome_Imputation/blob/main/benchmark_code/data/dataset_generating_point01.py) |
 | PatchTST 短窗口 | 自动使用patch_len=4、patch_stride=2 | 适用于ItalyAir的12步窗口；窗口不少于16时默认16/8，命令行可覆盖 |
 
 ```bash
 python -m Imputation.prepare --source-root /path/to/Imputation-datasets \
-  --data-root dataset
+  --data-root dataset/Imputation
 
 python -m Imputation.run train --dataset Weather \
-  --data-root dataset --mask-rate 0.25
+  --data-root dataset/Imputation --mask-rate 0.25
 
 python -m Imputation.run train --model DLinear --dataset Weather \
   --mask-rate 0.25 --moving-avg 25
@@ -65,7 +65,7 @@ DATASETS="BeijingAir ItalyAir PhysioNet2012" MASK_RATES="0.25" GPU_ID=2 \
   bash Imputation/scripts/mse/final/run_itransformer.sh
 
 python -m Imputation.run test --checkpoint /path/to/run/best.pt \
-  --data-root dataset
+  --data-root dataset/Imputation
 
 python -m Imputation.run train --dataset Weather --loss fredf --frequency-weight 0.5
 

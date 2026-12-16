@@ -218,8 +218,7 @@ class Exp_Main(Exp_Basic):
                 if self.args.add_loss == "coloss":    # CoLoss
                     # patch loss diff
 
-                    # patch_len = self.args.loss_patchlen
-                    patch_len = self.args.pred_len // self.args.loss_patchlen
+                    patch_len = self.args.cv_patch_len
                     stride    = patch_len
 
                     if (T - patch_len) % stride != 0:

@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd "${SCRIPT_DIR}/../.." && pwd)
 PYTHON_BIN=${PYTHON_BIN:-python}
-DATA_ROOT=${DATA_ROOT:-${REPO_ROOT}/dataset}
+DATA_ROOT=${DATA_ROOT:-${REPO_ROOT}/dataset/Imputation}
 RUN_ROOT=${RUN_ROOT:-${REPO_ROOT}/runs/imputation}
 GPU_ID=${GPU_ID:-0}
 SEED=${SEED:-2026}

@@ -144,7 +144,7 @@ def prepare_physionet(path, outcomes_path):
 
 
 def prepare_dataset(source_root, data_root, name):
-    destination = Path(data_root).expanduser().resolve() / "imputation" / name
+    destination = Path(data_root).expanduser().resolve() / name
     raw_dir = destination / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     sources = {}
@@ -197,7 +197,7 @@ def prepare_dataset(source_root, data_root, name):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", required=True, help="Folder containing BeijingAir/, ItalyAir/, PhysioNet2012/ original files")
-    parser.add_argument("--data-root", default=str(Path(__file__).resolve().parent.parent / "dataset"))
+    parser.add_argument("--data-root", default=str(Path(__file__).resolve().parent.parent / "dataset/Imputation"))
     parser.add_argument("--datasets", nargs="+", choices=list(SOURCE_FILES), default=list(SOURCE_FILES))
     args = parser.parse_args(argv)
     results = [prepare_dataset(args.source_root, args.data_root, name) for name in args.datasets]

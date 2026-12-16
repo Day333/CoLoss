@@ -128,7 +128,7 @@ class NewDatasetTests(unittest.TestCase):
         sets = {name: set(values) for name, values in ids.items()}
         self.assertFalse(sets["train"] & sets["val"] or sets["train"] & sets["test"] or sets["val"] & sets["test"])
         self.assertEqual(bundle.metadata["windows"], {"train": 12, "val": 4, "test": 4})
-        with np.load(self.data_root / "imputation/PhysioNet2012/data.npz", allow_pickle=False) as archive:
+        with np.load(self.data_root / "PhysioNet2012/data.npz", allow_pickle=False) as archive:
             training = archive["values"][np.isin(archive["record_ids"], ids["train"])]
             np.testing.assert_allclose(bundle.scaler["mean"], np.nanmean(training.astype(np.float64), axis=(0, 1)))
         changed_mask = load_data(replace(config, mask_seed=99, mask_rate=.5))
