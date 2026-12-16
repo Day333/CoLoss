@@ -35,7 +35,7 @@
 | BeijingAir | BeijingAir/data.csv | 12站点×11连续变量合并为132列；排除风向，保留NA |
 | ItalyAir | ItalyAir/data.csv | 分号分隔、逗号小数点；13变量；-200转为NaN，不插值 |
 | PhysioNet2012 | PhysioNet2012/data.npz | 独立患者×48小时×35变量；含患者ID和仅供分层的标签 |
-| 原始文件 / 来源 | 各数据集/raw/；同目录preprocessing.json | 保存原始压缩包、SHA256、变量和聚合规则；P12变量选择参考[TSI-Bench官方脚本](https://github.com/WenjieDu/Awesome_Imputation/blob/main/benchmark_code/data/dataset_generating_point01.py) |
+| 预处理记录 | 同目录preprocessing.json | 记录变量数、预处理规则、自然缺失率和数据文件SHA256；P12变量选择参考[TSI-Bench官方脚本](https://github.com/WenjieDu/Awesome_Imputation/blob/main/benchmark_code/data/dataset_generating_point01.py) |
 | PatchTST 短窗口 | 自动使用patch_len=4、patch_stride=2 | 适用于ItalyAir的12步窗口；窗口不少于16时默认16/8，命令行可覆盖 |
 
 ```bash

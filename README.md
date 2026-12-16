@@ -2,7 +2,7 @@
 
 ## Datasets
 
-Download `datasets_coloss.zip` (309 MB, about 940 MB unpacked) from [Google Drive](https://drive.google.com/file/d/1F6FdxfVWHul7MDCqfdHrYzPwq5r1B7-x/view?usp=sharing) into the repository root, then run:
+Download `datasets_coloss.zip` (268 MB, about 940 MB unpacked) from [Google Drive](https://drive.google.com/file/d/18ESMLBfqUAkqFPot45uvuu4AvBj8q4r9/view?usp=sharing) into the repository root, then run:
 
 ```bash
 unzip datasets_coloss.zip
