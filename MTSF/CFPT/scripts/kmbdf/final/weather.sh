@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+export DATASET=Weather
+export KMBDF_ALPHA_96=0.1
+export KMBDF_GAMMA_96=8
+export KMBDF_ANCHORS_96=5
+export KMBDF_MARGIN_96=0.001
+export KMBDF_KERNEL_96=exp
+export KMBDF_NORMALIZED_96=1
+export KMBDF_ALPHA_192=0.05
+export KMBDF_GAMMA_192=8
+export KMBDF_ANCHORS_192=1
+export KMBDF_MARGIN_192=0.001
+export KMBDF_KERNEL_192=exp
+export KMBDF_NORMALIZED_192=1
+export KMBDF_ALPHA_336=0.1
+export KMBDF_GAMMA_336=10
+export KMBDF_ANCHORS_336=5
+export KMBDF_MARGIN_336=0.0001
+export KMBDF_KERNEL_336=exp
+export KMBDF_NORMALIZED_336=1
+export KMBDF_ALPHA_720=0.05
+export KMBDF_GAMMA_720=8
+export KMBDF_ANCHORS_720=3
+export KMBDF_MARGIN_720=0.0001
+export KMBDF_KERNEL_720=exp
+export KMBDF_NORMALIZED_720=1
+exec bash "${SCRIPT_DIR}/_run_dataset.sh"

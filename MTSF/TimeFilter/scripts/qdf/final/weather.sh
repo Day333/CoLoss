@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+export DATASET=Weather
+export QDF_META_LR=0.01
+export QDF_INNER_STEPS=3
+export QDF_META_LR_96=0.015
+export QDF_INNER_STEPS_96=4
+export QDF_META_STEPS_96=700
+export QDF_NUM_TASKS_96=5
+export QDF_AUX_BATCH_SIZE_96=64
+export QDF_META_TYPE_96=all
+export QDF_BASE_LOSS_96=MSE
+export QDF_META_LR_192=0.05
+export QDF_INNER_STEPS_192=1
+export QDF_META_STEPS_192=700
+export QDF_NUM_TASKS_192=3
+export QDF_AUX_BATCH_SIZE_192=64
+export QDF_META_TYPE_192=all
+export QDF_BASE_LOSS_192=MSE
+export QDF_META_LR_336=0.1
+export QDF_INNER_STEPS_336=5
+export QDF_META_STEPS_336=700
+export QDF_NUM_TASKS_336=4
+export QDF_AUX_BATCH_SIZE_336=64
+export QDF_META_TYPE_336=all
+export QDF_BASE_LOSS_336=MSE
+export QDF_META_LR_720=0.05
+export QDF_INNER_STEPS_720=4
+export QDF_META_STEPS_720=700
+export QDF_NUM_TASKS_720=3
+export QDF_AUX_BATCH_SIZE_720=64
+export QDF_META_TYPE_720=all
+export QDF_BASE_LOSS_720=MSE
+exec bash "${SCRIPT_DIR}/_run_dataset.sh"
